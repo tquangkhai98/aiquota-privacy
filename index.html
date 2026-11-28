@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIQuota — Chính sách quyền riêng tư</title>
+<style>
+:root{color-scheme:light dark}
+body{max-width:760px;margin:40px auto;padding:0 20px;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#16211c;background:#fff}
+@media (prefers-color-scheme:dark){body{background:#0f1613;color:#e8f1ec}h2,h3{color:#fff}a{color:#4cc79a}code{background:#1a2b24;color:#d8efe4}}
+table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #cbd8d1;padding:6px 8px;text-align:left;vertical-align:top}
+code{background:#eef5f1;padding:1px 4px;border-radius:4px;font-size:.92em}
+hr{border:0;border-top:1px solid #cbd8d1;margin:28px 0}
+h1{font-size:1.7em}h2{font-size:1.25em;margin-top:1.6em}
+</style>
+</head>
+<body>
+<h1>Chính sách quyền riêng tư — AIQuota</h1>
+<p>Bản nháp để host công khai (GitHub Pages / trang tĩnh). Cập nhật: 2026-11-28.</p>
+<p>Đây là bản dịch VI + EN. Cần owner duyệt trước khi publish.</p>
+<h2>Tiếng Việt</h2>
+<p><strong>AIQuota</strong> là ứng dụng thuần client, không có máy chủ của chúng tôi, không tài khoản, không quảng cáo,</p>
+<p>không analytics, không telemetry.</p>
+<h3>1. Dữ liệu chúng tôi thu thập</h3>
+<p><strong>Không.</strong> Ứng dụng không gửi dữ liệu nào về máy chủ của chúng tôi. Không có tài khoản người dùng trên</p>
+<p>server, không có mã theo dõi, không có SDK quảng cáo hay phân tích của bên thứ ba.</p>
+<h3>2. Dữ liệu bạn nhập</h3>
+<ul>
+<li><strong>API key / OAuth token</strong> bạn dán vào app được lưu <strong>trên máy bạn</strong> (iOS/macOS: Keychain;</li>
+</ul>
+<p>Android: Keystore mã hoá AES-256/GCM), không vào backup, không đồng bộ cloud.</p>
+<ul>
+<li>Dữ liệu quota/usage được lưu cục bộ (App Group/snapshot JSON) để hiển thị trong app và widget.</li>
+<li>Khi bạn bấm làm mới, app gửi credential <strong>chỉ tới endpoint của chính provider bạn đã chọn</strong></li>
+</ul>
+<p>(ví dụ <code>api.deepseek.com</code>, <code>api.openai.com</code>, <code>openrouter.ai</code>, <code>api.anthropic.com</code>,</p>
+<p><code>chatgpt.com</code>, <code>api.anthropic.com</code> cho Claude) và tới custom gateway do bạn cấu hình.</p>
+<p>App không gửi credential tới bất kỳ máy chủ nào khác, và không chặn/đọc nội dung khác ngoài response quota.</p>
+<h3>3. Widget</h3>
+<p>Widget chỉ đọc dữ liệu đã lưu cục bộ; widget <strong>không</strong> đọc credential và <strong>không</strong> gọi mạng.</p>
+<h3>4. Chia sẻ dữ liệu</h3>
+<p>Chúng tôi không bán, không chia sẻ, không chuyển dữ liệu cho bên thứ ba. Không có bên thứ ba nào nhận</p>
+<p>dữ liệu từ app ngoài chính provider mà bạn cấu hình.</p>
+<h3>5. Lưu trữ và xoá</h3>
+<ul>
+<li>Xoá account trong app → credential bị xoá khỏi Keychain/Keystore và dữ liệu liên quan khỏi máy.</li>
+<li>Gỡ app → toàn bộ dữ liệu cục bộ bị xoá theo cơ chế của hệ điều hành.</li>
+</ul>
+<h3>6. Trẻ em</h3>
+<p>Ứng dụng không hướng tới trẻ dưới 13 tuổi và không cố ý thu thập dữ liệu của trẻ em.</p>
+<h3>7. Thay đổi</h3>
+<p>Mọi thay đổi chính sách sẽ được cập nhật tại trang này kèm ngày hiệu lực.</p>
+<h3>8. Liên hệ</h3>
+<p><code>AIQuota</code> — mở issue tại https://github.com/tquangkhai98/aiquota/issues hoặc email owner.</p>
+<hr>
+<h2>English</h2>
+<p><strong>AIQuota</strong> is a client-only app. We run no backend, no accounts, no ads, no analytics, no telemetry.</p>
+<p><strong>Data we collect:</strong> none. The app never sends data to our servers.</p>
+<p><strong>Data you enter:</strong> API keys / OAuth tokens are stored only on your device (Keychain on iOS/macOS,</p>
+<p>encrypted Keystore on Android), excluded from backups, never synced. When you refresh, the credential</p>
+<p>is sent only to the provider endpoint you configured and to no other host.</p>
+<p><strong>Widget:</strong> reads local data only; it cannot access credentials and makes no network requests.</p>
+<p><strong>Sharing:</strong> we do not sell or share data with third parties. No third-party SDKs.</p>
+<p><strong>Deletion:</strong> removing an account deletes its credential and related local data; uninstalling the app</p>
+<p>removes all local data.</p>
+<p><strong>Children:</strong> not directed to children under 13.</p>
+<p><strong>Contact:</strong> open an issue at https://github.com/tquangkhai98/aiquota/issues.</p>
+<hr>
+<hr>
+<p><em>Cập nhật lần cuối: 2026-11-28. Liên hệ: <a href="https://github.com/tquangkhai98/aiquota/issues">github.com/tquangkhai98/aiquota/issues</a></em></p>
+</body>
+</html>
